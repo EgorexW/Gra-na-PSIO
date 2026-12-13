@@ -5,7 +5,7 @@ public class Settings {
     protected static  int screenHeight = 600;
     protected static int GraczMaxHP = 100;
 
-    protected static double pociskSpeed = 5;
+    protected static double pociskPredkosc = 5;
     protected static int pociskSzerokosc = 5;
     protected static int pociskDlugosc = 5;
 
@@ -14,7 +14,7 @@ public class Settings {
     public static int getScreenWidth() { return screenWidth; }
     public static int getScreenHeight() { return screenHeight; }
     public static int getGraczMaxHP() { return GraczMaxHP; }
-    public static double getPociskSpeed() { return pociskSpeed; }
+    public static double getPociskPredkosc() { return pociskPredkosc; }
     public static int getPociskSzerokosc() { return pociskSzerokosc; }
     public static int getPociskDlugosc() { return pociskDlugosc; }
 }

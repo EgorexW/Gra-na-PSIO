@@ -10,7 +10,7 @@ public class Pocisk extends Obiekt {
 
     public Pocisk(double x, double y, int szerokosc, int dlugosc, double mouseX, double mouseY){
         super(x, y, szerokosc, dlugosc);
-        this.pociskPredkosc = Settings.getPociskSpeed();
+        this.pociskPredkosc = Settings.getPociskPredkosc();
         this.isLive = true;
         this.mouseY = mouseY;
         this.mouseX = mouseX;
