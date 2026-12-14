@@ -1,6 +1,7 @@
 import java.awt.*;
+import java.io.Serializable;
 
-public abstract class Istota{
+public abstract class Istota implements Serializable {
     protected double x;
     protected double y;
     protected int szerokosc;

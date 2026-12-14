@@ -7,12 +7,24 @@ import java.util.ArrayList;
 public class Mapa extends JPanel{
     protected Gracz gracz;//mozna się zastanowic czy po tej mapie faktycznie jest sens dziedziczyc i czy nie zmienic jej pol na private. Faktycznie sensowniej jest mieć zawieranie.
     private ArrayList<Pocisk> pociski = new ArrayList<>();
+    private ArrayList<Przeciwnik> przeciwnicy = new ArrayList<>();
     public Mapa(){
         //rozmiar i kolor tła mapy:
         this.setPreferredSize(new Dimension(Settings.getSzerokoscMapy(), Settings.getWysokoscMapy()));
         this.setBackground(Color.LIGHT_GRAY);
 
         gracz = new Gracz(200, 200, Settings.getRozmiarGracza(), Settings.getRozmiarGracza(), Settings.getPredkoscGracza(), Settings.getGraczMaxHP());
+
+        //Na potrzeby pierwszych implementacji -> przeciwnik stojący w miejscu: (moc=10, broń=Pistolet)
+        przeciwnicy.add(new Przeciwnik(
+                500,
+                200,
+                Settings.getRozmiarGracza(),
+                Settings.getRozmiarGracza(),
+                100,
+                10,
+                new Pistolet()//Wypróbujcie oba warianty - Pistolet i Snajperkę. W przyszłości dla bossa będzie można użyć tej strategii, żeby np. dynamicznie przełączać się między atakami
+        ));
 
         //mapa odbiera zdarzenia z klawiatury
         this.setFocusable(true);
@@ -46,11 +58,16 @@ public class Mapa extends JPanel{
     }
 
     public void update(){
+        gracz.update();
+
+        for (Przeciwnik przeciwnik : przeciwnicy) {
+            przeciwnik.update(gracz, pociski);
+        }
+
         for(Pocisk pocisk: pociski){
             pocisk.update();
         }
         pociski.removeIf(pocisk -> !pocisk.getczyAktywny());//za pomocą lambdy
-        gracz.update();
 
     }
 
@@ -58,6 +75,10 @@ public class Mapa extends JPanel{
     public void paintComponent(Graphics g){
         super.paintComponent(g);//Żeby najpierw JPanel wykonało swoje akcje np. zamalowanie tła i dopiero potem nasze akcje się wywołają
         gracz.rysuj(g);
+
+        for (Przeciwnik przeciwnik : przeciwnicy) {
+            przeciwnik.rysuj(g);
+        }
 
         for (Pocisk p : pociski) {
             p.rysuj(g);
