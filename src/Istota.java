@@ -1,7 +1,6 @@
-import javax.swing.*;
 import java.awt.*;
 
-public abstract class Istota extends JPanel {
+public abstract class Istota{
     protected double x;
     protected double y;
     protected int szerokosc;
@@ -19,13 +18,14 @@ public abstract class Istota extends JPanel {
     }
 
     public abstract void update();
+    // metody rysujące przyjmują tylko int, więc trzeba odpowiednio rzutować double na int w klasach dziedziczących
     public abstract void rysuj(Graphics g);
 
-    public double getcenterX(){
+    public double getsrodekX(){
         return this.x + this.szerokosc / 2;
     }
 
-    public double getcenterY(){
+    public double getsrodekY(){
         return this.y + this.dlugosc / 2;
     }
 

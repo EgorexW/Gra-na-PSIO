@@ -1,18 +1,18 @@
 public class Settings {
-    protected static  int RozmiarGracza = 40;
-    protected static int PredkoscGracza = 5;
-    protected static  int screenWidth = 800;
-    protected static  int screenHeight = 600;
-    protected static int GraczMaxHP = 100;
+    private static  int rozmiarGracza = 40;
+    private static int predkoscGracza = 5;
+    private static  int szerokoscMapy = 800;
+    private static  int wysokoscMapy = 600;
+    private static int GraczMaxHP = 100;
 
-    protected static double pociskPredkosc = 5;
-    protected static int pociskSzerokosc = 5;
-    protected static int pociskDlugosc = 5;
+    private static double pociskPredkosc = 5;
+    private static int pociskSzerokosc = 5;
+    private static int pociskDlugosc = 5;
 
-    public static int getRozmiarGracza() { return RozmiarGracza; }
-    public static int getPredkoscGracza() { return PredkoscGracza; }
-    public static int getScreenWidth() { return screenWidth; }
-    public static int getScreenHeight() { return screenHeight; }
+    public static int getRozmiarGracza() { return rozmiarGracza; }
+    public static int getPredkoscGracza() { return predkoscGracza; }
+    public static int getSzerokoscMapy() { return szerokoscMapy; }
+    public static int getWysokoscMapy() { return wysokoscMapy; }
     public static int getGraczMaxHP() { return GraczMaxHP; }
     public static double getPociskPredkosc() { return pociskPredkosc; }
     public static int getPociskSzerokosc() { return pociskSzerokosc; }

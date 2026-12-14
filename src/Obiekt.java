@@ -15,14 +15,14 @@ public abstract class Obiekt {
 
     public abstract void update();
 
-    // rysuj przyjmuje tylko int
+    // metody rysujące przyjmują tylko int, więc trzeba odpowiednio rzutować double na int w klasach dziedziczących
     public abstract void rysuj(Graphics g);
 
-    public double getcenterX(){
+    public double getsrodekX(){
         return this.x + this.szerokosc / 2;
     }
 
-    public double getcenterY(){
+    public double getsrodekY(){
         return this.y + this.dlugosc / 2;
     }
 }
