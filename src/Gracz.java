@@ -18,10 +18,10 @@ public class Gracz extends Istota implements KeyListener {
         if(wGore && this.y > 0){
             this.y -= this.predkosc;
         }
-        if(wDol && this.y < Settings.getWysokoscMapy() - this.dlugosc){
+        if(wDol && this.y < Settings.Mapa.WYSOKOSC - this.dlugosc){
             this.y += this.predkosc;
         }
-        if(wPrawo && this.x < Settings.getSzerokoscMapy() - this.szerokosc){
+        if(wPrawo && this.x < Settings.Mapa.SZEROKOSC - this.szerokosc){
             this.x += this.predkosc;
         }
         if(wLewo && this.x > 0){

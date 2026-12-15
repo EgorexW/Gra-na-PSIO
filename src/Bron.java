@@ -13,8 +13,8 @@ public abstract class Bron implements Serializable{//Narazie łatwiej będzie je
         Pocisk pocisk=new Pocisk(
                 strzelajacy.getsrodekX(),
                 strzelajacy.getsrodekY(),
-                Settings.getPociskSzerokosc(),
-                Settings.getPociskDlugosc(),
+                Settings.Pocisk.SZEROKOSC,
+                Settings.Pocisk.DLUGOSC,
                 cel.getsrodekX(),
                 cel.getsrodekY()
         );

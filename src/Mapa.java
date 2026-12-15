@@ -10,17 +10,17 @@ public class Mapa extends JPanel{
     private ArrayList<Przeciwnik> przeciwnicy = new ArrayList<>();
     public Mapa(){
         //rozmiar i kolor tła mapy:
-        this.setPreferredSize(new Dimension(Settings.getSzerokoscMapy(), Settings.getWysokoscMapy()));
+        this.setPreferredSize(new Dimension(Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC));
         this.setBackground(Color.LIGHT_GRAY);
 
-        gracz = new Gracz(200, 200, Settings.getRozmiarGracza(), Settings.getRozmiarGracza(), Settings.getPredkoscGracza(), Settings.getGraczMaxHP());
+        gracz = new Gracz(200, 200, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP);
 
         //Na potrzeby pierwszych implementacji -> przeciwnik stojący w miejscu: (moc=10, broń=Pistolet)
         przeciwnicy.add(new Przeciwnik(
                 500,
                 200,
-                Settings.getRozmiarGracza(),
-                Settings.getRozmiarGracza(),
+                Settings.Gracz.ROZMIAR,
+                Settings.Gracz.ROZMIAR,
                 100,
                 10,
                 new Pistolet()//Wypróbujcie oba warianty - Pistolet i Snajperkę. W przyszłości dla bossa będzie można użyć tej strategii, żeby np. dynamicznie przełączać się między atakami
@@ -30,7 +30,6 @@ public class Mapa extends JPanel{
         this.setFocusable(true);
         this.addKeyListener(gracz);
 
-
         //tworzenie pocisków
         this.addMouseListener(new MouseAdapter() {
             @Override
@@ -39,8 +38,8 @@ public class Mapa extends JPanel{
                     Pocisk nowyPocisk = new Pocisk(
                             gracz.getsrodekX(),
                             gracz.getsrodekY(),
-                            Settings.getPociskSzerokosc(),
-                            Settings.getPociskDlugosc(),
+                            Settings.Pocisk.SZEROKOSC,
+                            Settings.Pocisk.DLUGOSC,
                             e.getX(),
                             e.getY()
                     );

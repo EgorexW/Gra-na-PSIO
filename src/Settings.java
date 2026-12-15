@@ -1,20 +1,25 @@
-public class Settings {
-    private static  int rozmiarGracza = 40;
-    private static int predkoscGracza = 5;
-    private static  int szerokoscMapy = 800;
-    private static  int wysokoscMapy = 600;
-    private static int GraczMaxHP = 100;
+// Myśle ze dawanie public final jest czytelniejsze niz osobno prywatne pola i osobno gettery,
+// skoro te wartosci i tak sie nie beda zmieniac a w razie czego mozna to zawsze zmieniac dla poszczegolnych pol.
+// Dodatkowo zeby latwiej bylo sie polapac ktora wartosc dotyczy czego mamy pomocnicze klasy ktore grupuja wartosci. 
+// Nazwy wielkimi literami bo to stałe wiec beda sie wyrozniac i tak ajest konwencja.
+// ~ Piotr (jakby cos to mozna zawsze wrocic do poprzedniej wersji, ten komentarz jest potem do wywalenia TODO)
+public final class Settings {
+    private Settings() {} // zablokowanie możliwości tworzenia instancji klasy
+    
+    public static final class Mapa {
+        public static final int SZEROKOSC = 800;
+        public static final int WYSOKOSC = 600;
+    }
 
-    private static double pociskPredkosc = 5;
-    private static int pociskSzerokosc = 5;
-    private static int pociskDlugosc = 5;
+    public static final class Gracz {
+        public static final int MAX_HP = 100;
+        public static final int ROZMIAR = 40;
+        public static final int PREDKOSC = 5;
+    }
 
-    public static int getRozmiarGracza() { return rozmiarGracza; }
-    public static int getPredkoscGracza() { return predkoscGracza; }
-    public static int getSzerokoscMapy() { return szerokoscMapy; }
-    public static int getWysokoscMapy() { return wysokoscMapy; }
-    public static int getGraczMaxHP() { return GraczMaxHP; }
-    public static double getPociskPredkosc() { return pociskPredkosc; }
-    public static int getPociskSzerokosc() { return pociskSzerokosc; }
-    public static int getPociskDlugosc() { return pociskDlugosc; }
+    public static final class Pocisk {
+        public static final double PREDKOSC = 5;
+        public static final int SZEROKOSC = 5;
+        public static final int DLUGOSC = 5;
+    }
 }

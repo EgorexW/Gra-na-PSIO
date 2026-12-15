@@ -27,7 +27,7 @@ public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to prz
 
     public Pocisk(double x, double y, int szerokosc, int dlugosc, double kursorX, double kursorY){
         super(x, y, szerokosc, dlugosc);
-        this.pociskPredkosc = Settings.getPociskPredkosc();
+        this.pociskPredkosc = Settings.Pocisk.PREDKOSC;
         this.czyAktywny = true;
         this.kursorY = kursorY;
         this.kursorX = kursorX;
@@ -43,7 +43,7 @@ public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to prz
 
     @Override
     public void update() {
-        if(this.x < 0 || this.x > Settings.getSzerokoscMapy() - this.szerokosc || this.y < 0 || this.y > Settings.getWysokoscMapy() - this.dlugosc) {
+        if(this.x < 0 || this.x > Settings.Mapa.SZEROKOSC - this.szerokosc || this.y < 0 || this.y > Settings.Mapa.WYSOKOSC - this.dlugosc) {
             this.czyAktywny = false;//usunięcie pocisku po wyjściu poza granice mapy
         }
         //Przesuwanie pocisku:
