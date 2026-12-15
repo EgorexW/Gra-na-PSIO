@@ -70,7 +70,10 @@ public class Mapa extends JPanel{
         gracz.update();
 
         for (Przeciwnik przeciwnik : przeciwnicy) {
-            przeciwnik.update(gracz, pociski);
+            Pocisk p = przeciwnik.update(gracz);
+            if (p != null) { // jakiś pocisk został wystrzelony
+                pociski.add(p);
+            }
         }
 
         for(Pocisk pocisk: pociski){

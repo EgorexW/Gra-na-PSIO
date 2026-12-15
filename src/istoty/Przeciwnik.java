@@ -1,7 +1,6 @@
 package istoty;
 
 import java.awt.*;
-import java.util.List;
 
 import obiekty.bronie.Pocisk;
 import obiekty.bronie.StrategiaAtaku;
@@ -39,19 +38,20 @@ public class Przeciwnik extends Istota {
     @Override
     public void update() {} //Przeciwnik stoi w miejscu — narazie nie trzeba mu zmieniać współrzędnych
     
-    //Update, ale dla innych parametrów
-    public void update(Istota cel, List<Pocisk> pociski) {
+    // Update dla logiki strzelania - zwraca wystrzelony pocisk jako obiekt albo null jeśli nic nie zostało wystrzelone
+    public Pocisk update(Istota cel) {
         update();
 
         if (strategiaAtaku == null || cel == null) {
-            return;
+            return null;
         }//Sprawdzenie czy na pewno strategia ataku oraz cel istnieją (jeśli nie, to dla tej klatki przerywa się wykonywanie metody i wraca do Mapa.update())
 
-        licznikKlatekDoStrzalu++;
-        if (licznikKlatekDoStrzalu >= strategiaAtaku.getCzasOdnowienia()) {
-            strategiaAtaku.atakuj(this, cel, pociski);
-            licznikKlatekDoStrzalu = 0;
+        if (++licznikKlatekDoStrzalu < strategiaAtaku.getCzasOdnowienia()) {
+            return null;
         }
+        
+        licznikKlatekDoStrzalu = 0;
+        return strategiaAtaku.atakuj(this, cel);
     }
 
     @Override

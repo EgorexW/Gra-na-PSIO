@@ -1,7 +1,6 @@
 package obiekty.bronie;
 
 import java.io.Serializable;
-import java.util.List;
 
 import core.Settings;
 import istoty.Gracz;
@@ -16,8 +15,8 @@ public abstract class Bron implements Serializable{//Narazie łatwiej będzie je
         this.predkoscPocisku=predkoscPocisku;
     }
     
-    //Tworzenie i dodawanie do listy pocisku
-    protected void strzelaj(Istota strzelajacy, Istota cel, List<Pocisk> pociski, double predkosc){
+    //Tworzenie i zwracanie pocisku
+    protected Pocisk strzelaj(Istota strzelajacy, Istota cel, double predkosc){
         Pocisk pocisk=new Pocisk(
                 strzelajacy.getsrodekX(),
                 strzelajacy.getsrodekY(),
@@ -28,7 +27,7 @@ public abstract class Bron implements Serializable{//Narazie łatwiej będzie je
                 strzelajacy instanceof Gracz
         );
         pocisk.ustawPredkosc(predkosc);
-        pociski.add(pocisk);
+        return pocisk;
     }
 
     public int getCzasOdnowieniaBazowy() {

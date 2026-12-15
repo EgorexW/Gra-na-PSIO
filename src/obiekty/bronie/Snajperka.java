@@ -1,7 +1,5 @@
 package obiekty.bronie;
 
-import java.util.List;
-
 import istoty.Istota;
 
 public class Snajperka extends Bron implements StrategiaAtaku {
@@ -11,8 +9,8 @@ public class Snajperka extends Bron implements StrategiaAtaku {
     }
 
     @Override
-    public void atakuj(Istota strzelajacy, Istota cel, List<Pocisk> pociski) {
-        strzelaj(strzelajacy, cel, pociski, this.predkoscPocisku);
+    public Pocisk atakuj(Istota strzelajacy, Istota cel) {
+        return super.strzelaj(strzelajacy, cel, this.predkoscPocisku);
     }
 
     @Override
