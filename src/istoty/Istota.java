@@ -3,7 +3,9 @@ package istoty;
 import java.awt.*;
 import java.io.Serializable;
 
-public abstract class Istota implements Serializable {
+import core.ObiektZPozycjaNaMapie;
+
+public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
     protected double x;
     protected double y;
     protected int szerokosc;
@@ -32,8 +34,14 @@ public abstract class Istota implements Serializable {
         return this.y + this.dlugosc / 2;
     }
 
-    // sprawdzenie czy podane współrzędne znajdują się wewnątrz hitboxu istoty (czy występuje kolizja)
-    public boolean czyMiesciSieWHitboxie(double pozycjaX, double pozycjaY) {
+
+    // sprawdzenie czy podany obiekt znajduje się wewnątrz hitboxu (czy występuje kolizja)
+    public boolean czyWewnatrzHitboxu(ObiektZPozycjaNaMapie o) {
+        return czyWewnatrzHitboxu(o.getsrodekX(), o.getsrodekY());
+    }
+
+    // wersja z samymi wspolrzednymi tez moze byc przydatna
+    public boolean czyWewnatrzHitboxu(double pozycjaX, double pozycjaY) {
         return (pozycjaX >= this.x && pozycjaX <= this.x + this.szerokosc &&
                 pozycjaY >= this.y && pozycjaY <= this.y + this.dlugosc);
     }

@@ -49,9 +49,6 @@ public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to prz
 
     @Override
     public void update() {
-        if(this.x < 0 || this.x > Settings.Mapa.SZEROKOSC - this.szerokosc || this.y < 0 || this.y > Settings.Mapa.WYSOKOSC - this.dlugosc) {
-            this.czyAktywny = false;//usunięcie pocisku po wyjściu poza granice mapy
-        }
         //Przesuwanie pocisku:
         this.x += this.pociskPredkoscX;
         this.y += this.pociskPredkoscY;

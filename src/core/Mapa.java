@@ -75,9 +75,14 @@ public class Mapa extends JPanel{
 
         for(Pocisk pocisk: pociski){
             pocisk.update();
+            
+            // oznaczenie pocisku jako do usunięcia przy wyjsciu poza mape (lepiej tu niz wewnatrz pocisku bo bedzie latwiej potem)
+            if (pocisk.getsrodekX() < 0 || pocisk.getsrodekX() > Settings.Mapa.SZEROKOSC || pocisk.getsrodekY() < 0 || pocisk.getsrodekY() > Settings.Mapa.WYSOKOSC) {
+                pocisk.setCzyAktywny(false); 
+            }
         }
 
-        sprawdzKolizjePrzeciwnikaZPociskiem();
+        sprawdzKolizjePociskow();
         pociski.removeIf(pocisk -> !pocisk.getczyAktywny());//za pomocą lambdy
 
     }
@@ -97,14 +102,21 @@ public class Mapa extends JPanel{
 
     }
 
-    private void sprawdzKolizjePrzeciwnikaZPociskiem() {
-        for (Przeciwnik przeciwnik : this.przeciwnicy) {
-            for (Pocisk pocisk : this.pociski) {
-                if (przeciwnik.czyMiesciSieWHitboxie(pocisk.getsrodekX(), pocisk.getsrodekY()) && pocisk.czyWystrzelonyPrzezGracza()) {
-                    System.out.println(pocisk.getsrodekX() + " " + pocisk.getsrodekY()); // TODO: co sie wtedy dzieje
+    private void sprawdzKolizjePociskow() {
+        for (Pocisk pocisk : this.pociski) {
+            // kolizja z przeciwnikiem
+            for (Przeciwnik przeciwnik : this.przeciwnicy) {
+                if (przeciwnik.czyWewnatrzHitboxu(pocisk) && pocisk.czyWystrzelonyPrzezGracza()) {
                     przeciwnik.zadajObrazenia(5);
                     pocisk.setCzyAktywny(false);
+                    break; // jeden pocisk i tak moze kolidowac z tylko jednym przeciwnikiem, wiec zaoszczedzimy na czasie przerywajac petle
                 }
+            }
+
+            // kolizja z graczem
+            if (gracz.czyWewnatrzHitboxu(pocisk) && !pocisk.czyWystrzelonyPrzezGracza()) {
+                gracz.zadajObrazenia(5);
+                pocisk.setCzyAktywny(false);
             }
         }
     }

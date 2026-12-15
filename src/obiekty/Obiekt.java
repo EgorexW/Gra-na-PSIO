@@ -2,7 +2,9 @@ package obiekty;
 
 import java.awt.*;
 
-public abstract class Obiekt {
+import core.ObiektZPozycjaNaMapie;
+
+public abstract class Obiekt implements ObiektZPozycjaNaMapie {
     protected double x;
     protected double y;
     protected int szerokosc;
@@ -25,5 +27,16 @@ public abstract class Obiekt {
 
     public double getsrodekY(){
         return this.y + this.dlugosc / 2;
+    }
+
+    // sprawdzenie czy podany obiekt znajduje się wewnątrz hitboxu (czy występuje kolizja)
+    public boolean czyWewnatrzHitboxu(ObiektZPozycjaNaMapie o) {
+        return czyWewnatrzHitboxu(o.getsrodekX(), o.getsrodekY());
+    }
+
+    // wersja z samymi wspolrzednymi tez moze byc przydatna
+    public boolean czyWewnatrzHitboxu(double pozycjaX, double pozycjaY) {
+        return (pozycjaX >= this.x && pozycjaX <= this.x + this.szerokosc &&
+                pozycjaY >= this.y && pozycjaY <= this.y + this.dlugosc);
     }
 }
