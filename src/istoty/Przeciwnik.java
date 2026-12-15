@@ -2,11 +2,9 @@ package istoty;
 
 import java.awt.*;
 
-import obiekty.bronie.Pocisk;
 import obiekty.bronie.StrategiaAtaku;
 
 public class Przeciwnik extends Istota {
-    private StrategiaAtaku strategiaAtaku;
     private int licznikKlatekDoStrzalu;
     private int moc; //Na przyszłe implementacje takie jak sortowanie (usuńcie ten komentarz po implementacji sortowania)
     public Przeciwnik(
@@ -15,13 +13,12 @@ public class Przeciwnik extends Istota {
             int szerokosc,
             int dlugosc,
             int HP,
-            int moc,
-            StrategiaAtaku strategiaAtaku
+            StrategiaAtaku strategiaAtaku,
+            int moc
     ) {
         //Brak ruchu przeciwnika na tym etapie -> prędkość=0
-        super(x, y, szerokosc, dlugosc, 0.0, HP);
+        super(x, y, szerokosc, dlugosc, 0.0, HP, strategiaAtaku);
         this.moc = moc;
-        this.strategiaAtaku = strategiaAtaku;
         this.licznikKlatekDoStrzalu = 0;
     }
 
@@ -38,20 +35,18 @@ public class Przeciwnik extends Istota {
     @Override
     public void update() {} //Przeciwnik stoi w miejscu — narazie nie trzeba mu zmieniać współrzędnych
     
-    // Update dla logiki strzelania - zwraca wystrzelony pocisk jako obiekt albo null jeśli nic nie zostało wystrzelone
-    public Pocisk update(Istota cel) {
-        update();
-
+    // Update dla logiki strzelania - jeśli jest pocisk do wystrzelenia do go dodaje do kolejki
+    public void update(Istota cel) {
         if (strategiaAtaku == null || cel == null) {
-            return null;
+            return;
         }//Sprawdzenie czy na pewno strategia ataku oraz cel istnieją (jeśli nie, to dla tej klatki przerywa się wykonywanie metody i wraca do Mapa.update())
 
         if (++licznikKlatekDoStrzalu < strategiaAtaku.getCzasOdnowienia()) {
-            return null;
+            return;
         }
         
         licznikKlatekDoStrzalu = 0;
-        return strategiaAtaku.atakuj(this, cel);
+        this.pociskiDoWystrzelenia.add(strategiaAtaku.atakuj(this, cel.getsrodekX(), cel.getsrodekY()));
     }
 
     @Override

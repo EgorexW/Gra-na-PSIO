@@ -16,14 +16,14 @@ public abstract class Bron implements Serializable{//Narazie łatwiej będzie je
     }
     
     //Tworzenie i zwracanie pocisku
-    protected Pocisk strzelaj(Istota strzelajacy, Istota cel, double predkosc){
+    protected Pocisk strzelaj(Istota strzelajacy, double celX, double celY, double predkosc){
         Pocisk pocisk=new Pocisk(
                 strzelajacy.getsrodekX(),
                 strzelajacy.getsrodekY(),
                 Settings.Pocisk.SZEROKOSC,
                 Settings.Pocisk.DLUGOSC,
-                cel.getsrodekX(),
-                cel.getsrodekY(),
+                celX,
+                celY,
                 strzelajacy instanceof Gracz
         );
         pocisk.ustawPredkosc(predkosc);

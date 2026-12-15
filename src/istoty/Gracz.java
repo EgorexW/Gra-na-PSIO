@@ -2,15 +2,20 @@ package istoty;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.MouseListener;
 
 import core.Settings;
+import obiekty.bronie.Pocisk;
+import obiekty.bronie.StrategiaAtaku;
 
-public class Gracz extends Istota implements KeyListener {
+public class Gracz extends Istota implements KeyListener, MouseListener {
     private boolean wGore, wDol, wLewo, wPrawo;
 
-    public Gracz(double x, double y, int szerokosc, int dlugosc, double predkosc, int HP){
-        super(x, y, szerokosc, dlugosc,predkosc, HP);
+    public Gracz(double x, double y, int szerokosc, int dlugosc, double predkosc, int HP, StrategiaAtaku strategiaAtaku){
+        super(x, y, szerokosc, dlugosc, predkosc, HP, strategiaAtaku);
+        this.strategiaAtaku = strategiaAtaku;
     }
 
     @Override
@@ -36,10 +41,9 @@ public class Gracz extends Istota implements KeyListener {
         if(wLewo && this.x > 0){
             this.x -= this.predkosc;
         }
-    }
 
-    @Override
-    public void keyTyped(KeyEvent e) {}//Niepotrzebne nam, ale wymagane przez implementację interfejsu
+        licznikKlatekDoStrzalu++;
+    }
 
     @Override
     public void keyPressed(KeyEvent e) {
@@ -58,4 +62,36 @@ public class Gracz extends Istota implements KeyListener {
         if(kod == KeyEvent.VK_D) this.wPrawo = false;
         if(kod == KeyEvent.VK_A) this.wLewo = false;
     }
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        if (e.getButton() == MouseEvent.BUTTON1) {// Button 1 - lewy przycisk myszy
+            if (licznikKlatekDoStrzalu < strategiaAtaku.getCzasOdnowienia()) {
+                return;
+            }
+
+            licznikKlatekDoStrzalu = 0;
+            this.pociskiDoWystrzelenia.add(this.strzelaj(e.getX(), e.getY()));
+        }
+    };
+
+    public Pocisk strzelaj(double celX, double celY) {
+        return this.strategiaAtaku.atakuj(this, celX, celY);
+    }
+
+    // Niepotrzebne nam, ale wymagane przez implementację interfejsu
+    @Override
+    public void keyTyped(KeyEvent e) {}
+
+    @Override
+    public void mouseEntered(MouseEvent e) { }
+
+    @Override
+    public void mouseExited(MouseEvent e) { }
+
+    @Override
+    public void mousePressed(MouseEvent e) { }
+
+    @Override
+    public void mouseReleased(MouseEvent e) { }
 }

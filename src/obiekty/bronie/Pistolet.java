@@ -9,8 +9,8 @@ public class Pistolet extends Bron implements StrategiaAtaku {
     }
 
     @Override
-    public Pocisk atakuj(Istota strzelajacy, Istota cel) {
-        return strzelaj(strzelajacy, cel, this.predkoscPocisku);
+    public Pocisk atakuj(Istota strzelajacy, double celX, double celY) {
+        return super.strzelaj(strzelajacy, celX, celY, this.predkoscPocisku);
     }
 
     @Override

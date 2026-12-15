@@ -2,8 +2,12 @@ package istoty;
 
 import java.awt.*;
 import java.io.Serializable;
+import java.util.ArrayDeque;
+import java.util.Queue;
 
 import core.ObiektZPozycjaNaMapie;
+import obiekty.bronie.Pocisk;
+import obiekty.bronie.StrategiaAtaku;
 
 public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
     protected double x;
@@ -12,14 +16,18 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
     protected int dlugosc;
     protected int HP;
     protected double predkosc;
+    protected StrategiaAtaku strategiaAtaku;
+    protected Queue<Pocisk> pociskiDoWystrzelenia = new ArrayDeque<>(); 
+    protected int licznikKlatekDoStrzalu;
 
-    public Istota(double x, double y, int szerokosc, int dlugosc, double predkosc, int HP){
+    public Istota(double x, double y, int szerokosc, int dlugosc, double predkosc, int HP, StrategiaAtaku strategiaAtaku){
         this.x = x;
         this.y = y;
         this.szerokosc = szerokosc;
         this.dlugosc = dlugosc;
         this.predkosc = predkosc;
         this.HP = HP;
+        this.strategiaAtaku = strategiaAtaku;
     }
 
     public abstract void update();
@@ -48,5 +56,10 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
 
     public void zadajObrazenia(int obrazenia) {
         this.HP -= obrazenia;
+    }
+
+    // w ten sposób zarówno gracz i przeciwnicy strzelają w ten sam sposób co łatwiej będzie odczytać z poziomu mapy.
+    public Pocisk pobierzPociskDoWystrzelenia() {
+        return this.pociskiDoWystrzelenia.poll();
     }
 }
