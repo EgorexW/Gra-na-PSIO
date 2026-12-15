@@ -2,11 +2,16 @@ package istoty;
 
 import java.awt.*;
 
+import core.Settings;
 import obiekty.bronie.StrategiaAtaku;
 
 public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     private int licznikKlatekDoStrzalu;
-    private int moc; 
+    private int moc;
+    private AIPrzeciwnika AI;
+    private int licznikdokoncakroku;
+    private int licznikdokoncadrogi;
+    private int nrkroku;
     public Przeciwnik(
             double x,
             double y,
@@ -15,11 +20,17 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
             int HP,
             StrategiaAtaku strategiaAtaku,
             int moc
+
     ) {
-        //Brak ruchu przeciwnika na tym etapie -> prędkość=0
-        super(x, y, szerokosc, dlugosc, 0.0, HP, strategiaAtaku);
+
+        super(x, y, szerokosc, dlugosc, Settings.Gracz.PREDKOSC-2, HP, strategiaAtaku);
         this.moc = moc;
         this.licznikKlatekDoStrzalu = 0;
+        this.AI = new AIPrzeciwnika();
+        this.AI.generujtrase();
+        this.licznikdokoncakroku = 0;
+        this.licznikdokoncadrogi = 0;
+        this.nrkroku = 0;
     }
 
     //Metoda pozwala ustawić lub podmienić strategię ataku w trakcie gry
@@ -33,7 +44,33 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     }
 
     @Override
-    public void update() {} //Przeciwnik stoi w miejscu — narazie nie trzeba mu zmieniać współrzędnych
+    public double[] truch(){
+        double[] truch = {0,0};
+        truch[0] = AI.listakrokow.get(nrkroku).get(1) * predkosc;
+        truch[1] = AI.listakrokow.get(nrkroku).get(2) * predkosc;
+
+
+
+
+
+        licznikdokoncakroku ++;
+        licznikdokoncadrogi ++;
+        if(licznikdokoncakroku == AI.listakrokow.get(nrkroku).get(0)){
+            nrkroku++;
+            licznikdokoncakroku = 0;
+        }
+        if(licznikdokoncadrogi == 300){
+            AI.generujtrase();
+            licznikdokoncadrogi = 0;
+            nrkroku = 0;
+        }
+        return truch;
+    }
+    @Override
+    public  void update(double ruch[]) {
+        this.y += ruch[1];
+        this.x += ruch[0];
+    }//Przeciwnik stoi w miejscu — narazie nie trzeba mu zmieniać współrzędnych
     
     // Update dla logiki strzelania - jeśli jest pocisk do wystrzelenia do go dodaje do kolejki
     public void update(Istota cel) {
@@ -62,5 +99,14 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     @Override
     public int compareTo(Przeciwnik p) {
         return this.moc - p.moc;
+    }
+    public double getgx(){
+        return this.x;
+    }
+    public double getgy(){
+        return this.y;
+    }
+    public double getgpredkosc(){
+        return this.predkosc;
     }
 } 

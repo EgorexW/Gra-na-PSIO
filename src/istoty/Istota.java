@@ -29,8 +29,8 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
         this.HP = HP;
         this.strategiaAtaku = strategiaAtaku;
     }
-
-    public abstract void update();
+    public abstract double[] truch();
+    public abstract void update(double ruch[]);
     // metody rysujące przyjmują tylko int, więc trzeba odpowiednio rzutować double na int w klasach dziedziczących
     public abstract void rysuj(Graphics g);
 

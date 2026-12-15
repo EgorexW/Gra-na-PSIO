@@ -28,19 +28,26 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     }
 
     @Override
-    public void update(){//sprawdzanie wciśnięcia klawisza i czy gracz nie wychodzi poza mapę
-        if(wGore && this.y > 0){
-            this.y -= this.predkosc;
+    public  double[] truch(){
+        double[] truch = {0,0};
+        if(wGore){
+            truch[1] -= this.predkosc;
         }
-        if(wDol && this.y < Settings.Mapa.WYSOKOSC - this.dlugosc){
-            this.y += this.predkosc;
+        if(wDol){
+            truch[1] += this.predkosc;
         }
-        if(wPrawo && this.x < Settings.Mapa.SZEROKOSC - this.szerokosc){
-            this.x += this.predkosc;
+        if(wPrawo){
+            truch[0] += this.predkosc;
         }
-        if(wLewo && this.x > 0){
-            this.x -= this.predkosc;
+        if(wLewo ){
+            truch[0] -= this.predkosc;
         }
+        return truch;
+    }
+    @Override
+    public void update( double []ruch){//sprawdzanie wciśnięcia klawisza i czy gracz nie wychodzi poza mapę
+        this.y += ruch[1];
+        this.x += ruch[0];
 
         licznikKlatekDoStrzalu++;
     }
@@ -94,4 +101,13 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
 
     @Override
     public void mouseReleased(MouseEvent e) { }
+    public double getgx(){
+        return this.x;
+    }
+    public double getgy(){
+        return this.y;
+    }
+    public double getgpredkosc(){
+        return this.predkosc;
+    }
 }

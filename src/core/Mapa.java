@@ -28,7 +28,7 @@ public class Mapa extends JPanel{
                 200,
                 Settings.Gracz.ROZMIAR,
                 Settings.Gracz.ROZMIAR,
-                100,
+                10,
                 new Pistolet(),//Wypróbujcie oba warianty - Pistolet i Snajperkę. W przyszłości dla bossa będzie można użyć tej strategii, żeby np. dynamicznie przełączać się między atakami
                 10
         ));
@@ -46,9 +46,53 @@ public class Mapa extends JPanel{
         timer.start();
 
     }
+    @Override
+    public void paintComponent(Graphics g){
+        super.paintComponent(g);//Żeby najpierw JPanel wykonało swoje akcje np. zamalowanie tła i dopiero potem nasze akcje się wywołają
+        gracz.rysuj(g);
+
+        for (Przeciwnik przeciwnik : przeciwnicy) {
+            przeciwnik.rysuj(g);
+        }
+
+        for (Pocisk p : pociski) {
+            p.rysuj(g);
+        }
+
+    }
 
     public void update(){
-        gracz.update();
+
+        //korekta gracza
+        double ruchgracza[] = gracz.truch();
+        if(gracz.getgy()  <= 0 && ruchgracza[1] <0){
+            ruchgracza[1] = 0;
+        }
+        if(gracz.getgy()  >= Settings.Mapa.WYSOKOSC - Settings.Gracz.ROZMIAR && ruchgracza[1] >0){
+            ruchgracza[1] = 0;
+        }
+        if(gracz.getgx() >= Settings.Mapa.SZEROKOSC - Settings.Gracz.ROZMIAR&& ruchgracza[0] >0){
+            ruchgracza[0] = 0;
+        }
+        if(gracz.getgx() <= 0&& ruchgracza[0] <0){
+            ruchgracza[0] = 0;
+        }
+        gracz.update(ruchgracza);
+        double ruchprzeciwnika[] = przeciwnicy.get(0).truch();
+        if(przeciwnicy.get(0).getgy()  <= 0 && ruchprzeciwnika[1] <0){
+            ruchprzeciwnika[1] = 0;
+        }
+        if(przeciwnicy.get(0).getgy()  >= Settings.Mapa.WYSOKOSC - Settings.Gracz.ROZMIAR && ruchprzeciwnika[1] >0){
+            ruchprzeciwnika[1] = 0;
+        }
+        if(przeciwnicy.get(0).getgx() >= Settings.Mapa.SZEROKOSC - Settings.Gracz.ROZMIAR&& ruchprzeciwnika[0] >0){
+            ruchprzeciwnika[0] = 0;
+        }
+        if(przeciwnicy.get(0).getgx() <= 0&& ruchprzeciwnika[0] <0){
+            ruchprzeciwnika[0] = 0;
+        }
+        przeciwnicy.get(0).update(ruchprzeciwnika);
+
 
         Pocisk p = gracz.pobierzPociskDoWystrzelenia();
         if (p != null) { // jakiś pocisk został wystrzelony
@@ -75,21 +119,6 @@ public class Mapa extends JPanel{
 
         sprawdzKolizjePociskow();
         pociski.removeIf(pocisk -> !pocisk.getczyAktywny());//za pomocą lambdy
-
-    }
-
-    @Override
-    public void paintComponent(Graphics g){
-        super.paintComponent(g);//Żeby najpierw JPanel wykonało swoje akcje np. zamalowanie tła i dopiero potem nasze akcje się wywołają
-        gracz.rysuj(g);
-
-        for (Przeciwnik przeciwnik : przeciwnicy) {
-            przeciwnik.rysuj(g);
-        }
-
-        for (Pocisk p : pociski) {
-            p.rysuj(g);
-        }
 
     }
 
