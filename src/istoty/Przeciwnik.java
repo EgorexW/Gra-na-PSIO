@@ -1,6 +1,12 @@
+package istoty;
+
 import java.awt.*;
 import java.util.List;
-public class Przeciwnik extends Istota{
+
+import obiekty.bronie.Pocisk;
+import obiekty.bronie.StrategiaAtaku;
+
+public class Przeciwnik extends Istota {
     private StrategiaAtaku strategiaAtaku;
     private int licznikKlatekDoStrzalu;
     private int moc; //Na przyszłe implementacje takie jak sortowanie (usuńcie ten komentarz po implementacji sortowania)
@@ -31,9 +37,8 @@ public class Przeciwnik extends Istota{
     }
 
     @Override
-    public void update() {
-        //Przeciwnik stoi w miejscu — narazie nie trzeba mu zmieniać współrzędnych
-    }
+    public void update() {} //Przeciwnik stoi w miejscu — narazie nie trzeba mu zmieniać współrzędnych
+    
     //Update, ale dla innych parametrów
     public void update(Istota cel, List<Pocisk> pociski) {
         update();

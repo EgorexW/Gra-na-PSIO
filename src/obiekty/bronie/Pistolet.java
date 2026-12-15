@@ -1,8 +1,13 @@
+package obiekty.bronie;
+
 import java.util.List;
-public class Snajperka extends Bron implements StrategiaAtaku{
-    public Snajperka() {
-        //Atak co 150 klatek to ok. co 2,5s
-        super(150, 11.0);
+
+import istoty.Istota;
+
+public class Pistolet extends Bron implements StrategiaAtaku {
+    public Pistolet() {
+        // Przy takich ustawieniach pistolet będzie strzelał co 60 klatek, czyli ok. 1 sekundy
+        super(60, 5);
     }
 
     @Override

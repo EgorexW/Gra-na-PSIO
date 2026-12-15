@@ -1,5 +1,13 @@
+package core;
+
 import java.awt.*;
 import javax.swing.*;
+
+import istoty.Gracz;
+import istoty.Przeciwnik;
+import obiekty.bronie.Pistolet;
+import obiekty.bronie.Pocisk;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
@@ -8,6 +16,7 @@ public class Mapa extends JPanel{
     protected Gracz gracz;//mozna się zastanowic czy po tej mapie faktycznie jest sens dziedziczyc i czy nie zmienic jej pol na private. Faktycznie sensowniej jest mieć zawieranie.
     private ArrayList<Pocisk> pociski = new ArrayList<>();
     private ArrayList<Przeciwnik> przeciwnicy = new ArrayList<>();
+    
     public Mapa(){
         //rozmiar i kolor tła mapy:
         this.setPreferredSize(new Dimension(Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC));

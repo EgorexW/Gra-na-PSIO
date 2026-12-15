@@ -1,4 +1,8 @@
+package obiekty.bronie;
 import java.awt.*;
+
+import core.Settings;
+import obiekty.Obiekt;
 
 public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to przydatne
     protected double pociskPredkosc;

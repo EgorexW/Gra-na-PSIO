@@ -1,3 +1,5 @@
+package core;
+
 // Myśle ze dawanie public final jest czytelniejsze niz osobno prywatne pola i osobno gettery,
 // skoro te wartosci i tak sie nie beda zmieniac a w razie czego mozna to zawsze zmieniac dla poszczegolnych pol.
 // Dodatkowo zeby latwiej bylo sie polapac ktora wartosc dotyczy czego mamy pomocnicze klasy ktore grupuja wartosci. 
@@ -5,7 +7,7 @@
 // ~ Piotr (jakby cos to mozna zawsze wrocic do poprzedniej wersji, ten komentarz jest potem do wywalenia TODO)
 public final class Settings {
     private Settings() {} // zablokowanie możliwości tworzenia instancji klasy
-    
+
     public static final class Mapa {
         public static final int SZEROKOSC = 800;
         public static final int WYSOKOSC = 600;

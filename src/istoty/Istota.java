@@ -1,20 +1,26 @@
-import java.awt.*;
+package istoty;
 
-public abstract class Obiekt {
+import java.awt.*;
+import java.io.Serializable;
+
+public abstract class Istota implements Serializable {
     protected double x;
     protected double y;
     protected int szerokosc;
     protected int dlugosc;
+    protected int HP;
+    protected double predkosc;
 
-    public Obiekt(double x, double y, int szerokosc, int dlugosc){
+    public Istota(double x, double y, int szerokosc, int dlugosc, double predkosc, int HP){
         this.x = x;
         this.y = y;
         this.szerokosc = szerokosc;
         this.dlugosc = dlugosc;
+        this.predkosc = predkosc;
+        this.HP = HP;
     }
 
     public abstract void update();
-
     // metody rysujące przyjmują tylko int, więc trzeba odpowiednio rzutować double na int w klasach dziedziczących
     public abstract void rysuj(Graphics g);
 
@@ -25,4 +31,5 @@ public abstract class Obiekt {
     public double getsrodekY(){
         return this.y + this.dlugosc / 2;
     }
+
 }

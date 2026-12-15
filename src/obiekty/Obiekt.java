@@ -1,21 +1,18 @@
-import java.awt.*;
-import java.io.Serializable;
+package obiekty;
 
-public abstract class Istota implements Serializable {
+import java.awt.*;
+
+public abstract class Obiekt {
     protected double x;
     protected double y;
     protected int szerokosc;
     protected int dlugosc;
-    protected int HP;
-    protected double predkosc;
 
-    public Istota(double x, double y, int szerokosc, int dlugosc, double predkosc, int HP){
+    public Obiekt(double x, double y, int szerokosc, int dlugosc){
         this.x = x;
         this.y = y;
         this.szerokosc = szerokosc;
         this.dlugosc = dlugosc;
-        this.predkosc = predkosc;
-        this.HP = HP;
     }
 
     public abstract void update();
@@ -29,5 +26,4 @@ public abstract class Istota implements Serializable {
     public double getsrodekY(){
         return this.y + this.dlugosc / 2;
     }
-
 }
