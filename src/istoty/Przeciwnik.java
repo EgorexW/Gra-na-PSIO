@@ -4,9 +4,9 @@ import java.awt.*;
 
 import obiekty.bronie.StrategiaAtaku;
 
-public class Przeciwnik extends Istota {
+public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     private int licznikKlatekDoStrzalu;
-    private int moc; //Na przyszłe implementacje takie jak sortowanie (usuńcie ten komentarz po implementacji sortowania)
+    private int moc; 
     public Przeciwnik(
             double x,
             double y,
@@ -57,5 +57,10 @@ public class Przeciwnik extends Istota {
         // tymczasowe wyswietlanie HP przeciwnika dla zobrazowania
         g.setColor(Color.BLACK);
         g.drawString(""+this.HP, (int) (this.x + this.getsrodekX())/2, (int) this.getsrodekY());
+    }
+
+    @Override
+    public int compareTo(Przeciwnik p) {
+        return this.moc - p.moc;
     }
 } 
