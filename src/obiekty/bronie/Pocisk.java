@@ -67,6 +67,10 @@ public class Pocisk extends Obiekt {//Na diagramie tak nie jest, ale jest to prz
         return czyAktywny;
     }
 
+    public void setCzyAktywny(boolean czyAktywny) { 
+        this.czyAktywny = czyAktywny; 
+    }
+
     public boolean czyWystrzelonyPrzezGracza() {
         return this.wystrzelonyPrzezGracza;
     }

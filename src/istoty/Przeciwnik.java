@@ -59,5 +59,8 @@ public class Przeciwnik extends Istota {
         //Tymczasowy prostokąt dla przeciwnika przed wstawieniem pixel arta
         g.setColor(Color.RED);
         g.fillRect((int) this.x, (int) this.y, this.szerokosc, this.dlugosc);
+        // tymczasowe wyswietlanie HP przeciwnika dla zobrazowania
+        g.setColor(Color.BLACK);
+        g.drawString(""+this.HP, (int) (this.x + this.getsrodekX())/2, (int) this.getsrodekY());
     }
-}
+} 

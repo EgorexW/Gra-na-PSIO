@@ -37,4 +37,8 @@ public abstract class Istota implements Serializable {
         return (pozycjaX >= this.x && pozycjaX <= this.x + this.szerokosc &&
                 pozycjaY >= this.y && pozycjaY <= this.y + this.dlugosc);
     }
+
+    public void zadajObrazenia(int obrazenia) {
+        this.HP -= obrazenia;
+    }
 }

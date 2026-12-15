@@ -102,6 +102,8 @@ public class Mapa extends JPanel{
             for (Pocisk pocisk : this.pociski) {
                 if (przeciwnik.czyMiesciSieWHitboxie(pocisk.getsrodekX(), pocisk.getsrodekY()) && pocisk.czyWystrzelonyPrzezGracza()) {
                     System.out.println(pocisk.getsrodekX() + " " + pocisk.getsrodekY()); // TODO: co sie wtedy dzieje
+                    przeciwnik.zadajObrazenia(5);
+                    pocisk.setCzyAktywny(false);
                 }
             }
         }
