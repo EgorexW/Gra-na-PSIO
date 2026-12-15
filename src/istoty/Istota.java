@@ -32,4 +32,9 @@ public abstract class Istota implements Serializable {
         return this.y + this.dlugosc / 2;
     }
 
+    // sprawdzenie czy podane współrzędne znajdują się wewnątrz hitboxu istoty (czy występuje kolizja)
+    public boolean czyMiesciSieWHitboxie(double pozycjaX, double pozycjaY) {
+        return (pozycjaX >= this.x && pozycjaX <= this.x + this.szerokosc &&
+                pozycjaY >= this.y && pozycjaY <= this.y + this.dlugosc);
+    }
 }

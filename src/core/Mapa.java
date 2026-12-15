@@ -50,7 +50,8 @@ public class Mapa extends JPanel{
                             Settings.Pocisk.SZEROKOSC,
                             Settings.Pocisk.DLUGOSC,
                             e.getX(),
-                            e.getY()
+                            e.getY(),
+                            true
                     );
                     pociski.add(nowyPocisk);
                 }
@@ -75,6 +76,8 @@ public class Mapa extends JPanel{
         for(Pocisk pocisk: pociski){
             pocisk.update();
         }
+
+        sprawdzKolizjePrzeciwnikaZPociskiem();
         pociski.removeIf(pocisk -> !pocisk.getczyAktywny());//za pomocą lambdy
 
     }
@@ -92,5 +95,15 @@ public class Mapa extends JPanel{
             p.rysuj(g);
         }
 
+    }
+
+    private void sprawdzKolizjePrzeciwnikaZPociskiem() {
+        for (Przeciwnik przeciwnik : this.przeciwnicy) {
+            for (Pocisk pocisk : this.pociski) {
+                if (przeciwnik.czyMiesciSieWHitboxie(pocisk.getsrodekX(), pocisk.getsrodekY()) && pocisk.czyWystrzelonyPrzezGracza()) {
+                    System.out.println(pocisk.getsrodekX() + " " + pocisk.getsrodekY()); // TODO: co sie wtedy dzieje
+                }
+            }
+        }
     }
 }

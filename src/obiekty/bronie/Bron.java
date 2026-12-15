@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.List;
 
 import core.Settings;
+import istoty.Gracz;
 import istoty.Istota;
 
 public abstract class Bron implements Serializable{//Narazie łatwiej będzie jeśli jeszcze nie będzie dziedziczyć po Obiekcie
@@ -23,7 +24,8 @@ public abstract class Bron implements Serializable{//Narazie łatwiej będzie je
                 Settings.Pocisk.SZEROKOSC,
                 Settings.Pocisk.DLUGOSC,
                 cel.getsrodekX(),
-                cel.getsrodekY()
+                cel.getsrodekY(),
+                strzelajacy instanceof Gracz
         );
         pocisk.ustawPredkosc(predkosc);
         pociski.add(pocisk);
