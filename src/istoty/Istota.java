@@ -4,6 +4,7 @@ import java.awt.*;
 import java.io.Serializable;
 import java.util.ArrayDeque;
 import java.util.Queue;
+import java.awt.Rectangle;
 
 import core.ObiektZPozycjaNaMapie;
 import obiekty.bronie.Pocisk;
@@ -19,6 +20,7 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
     protected StrategiaAtaku strategiaAtaku;
     protected Queue<Pocisk> pociskiDoWystrzelenia = new ArrayDeque<>(); 
     protected int licznikKlatekDoStrzalu;
+    protected Rectangle hitbox;
 
     public Istota(double x, double y, int szerokosc, int dlugosc, double predkosc, int HP, StrategiaAtaku strategiaAtaku){
         this.x = x;
@@ -28,9 +30,10 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
         this.predkosc = predkosc;
         this.HP = HP;
         this.strategiaAtaku = strategiaAtaku;
+        this.hitbox = new Rectangle((int) this.x, (int) this.y, szerokosc, dlugosc );
     }
-
-    public abstract void update();
+    public abstract double[] truch();
+    public abstract void update(double ruch[]);
     // metody rysujące przyjmują tylko int, więc trzeba odpowiednio rzutować double na int w klasach dziedziczących
     public abstract void rysuj(Graphics g);
 

@@ -9,7 +9,7 @@ public final class Settings {
     private Settings() {} // zablokowanie możliwości tworzenia instancji klasy
 
     public static final class Mapa {
-        public static final int SZEROKOSC = 800;
+        public static final int SZEROKOSC = 1000;
         public static final int WYSOKOSC = 600;
     }
 
