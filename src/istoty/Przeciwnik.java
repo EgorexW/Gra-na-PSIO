@@ -98,10 +98,10 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     public int compareTo(Przeciwnik p) {
         return this.moc - p.moc;
     }
-    public double getgx(){
+    public double getpx(){
         return this.x;
     }
-    public double getgy(){
+    public double getpy(){
         return this.y;
     }
     public double getgpredkosc(){

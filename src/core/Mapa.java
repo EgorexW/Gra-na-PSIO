@@ -67,11 +67,12 @@ public class Mapa extends JPanel {
 
     public void update() {
 
-        //korekta gracza
+        //pętla korekt ruchu przeciwnika
         for (int i = 0; i < przeciwnicy.size(); i++) {
             double ruchprzeciwnika[] = przeciwnicy.get(i).truch();
-            double pry = przeciwnicy.get(i).getgy();
-            double prx = przeciwnicy.get(i).getgx();
+            double pry = przeciwnicy.get(i).getpy();
+            double prx = przeciwnicy.get(i).getpx();
+            //sprawdzanie czy przeciwnik nie zamierza wyjść poza mapę
             if (pry <= 0 && ruchprzeciwnika[1] < 0) {
                 ruchprzeciwnika[1] = 0;
             }
@@ -84,6 +85,7 @@ public class Mapa extends JPanel {
             if (prx <= 0 && ruchprzeciwnika[0] < 0) {
                 ruchprzeciwnika[0] = 0;
             }
+            //pętla sprawdzająca czy przeciwnik nie wejdzie w swoiim ruchu w żadnego innego przeciwnika (z użyciem biblioteki rectangle co ułatwia sprawdzanie kolizji do jednej metody)
             for (int j = 0; j < przeciwnicy.size(); j++) {
                 if (i != j) {
                     przeciwnicy.get(i).getHitbox().setLocation((int) (prx + ruchprzeciwnika[0]), (int) pry);
@@ -98,6 +100,16 @@ public class Mapa extends JPanel {
                     przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) pry);
                 }
             }
+            przeciwnicy.get(i).getHitbox().setLocation((int) (prx + ruchprzeciwnika[0]), (int) pry);
+            if (przeciwnicy.get(i).getHitbox().intersects(gracz.getHitbox())) {
+                ruchprzeciwnika[0] = 0;
+            }
+            przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) pry);
+            przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) (pry + ruchprzeciwnika[1]));
+            if (przeciwnicy.get(i).getHitbox().intersects(gracz.getHitbox())) {
+                ruchprzeciwnika[1] = 0;
+            }
+            przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) pry);
             przeciwnicy.get(i).update(ruchprzeciwnika);
         }
 
