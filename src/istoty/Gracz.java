@@ -5,6 +5,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.MouseListener;
+import java.awt.Rectangle;
 
 import core.Settings;
 import obiekty.bronie.Pocisk;
@@ -48,7 +49,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     public void update( double []ruch){//sprawdzanie wciśnięcia klawisza i czy gracz nie wychodzi poza mapę
         this.y += ruch[1];
         this.x += ruch[0];
-
+        this.hitbox.setLocation((int) this.x, (int) this.y);
         licznikKlatekDoStrzalu++;
     }
 
@@ -109,5 +110,8 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     }
     public double getgpredkosc(){
         return this.predkosc;
+    }
+    public Rectangle getHitbox(){
+        return this.hitbox;
     }
 }

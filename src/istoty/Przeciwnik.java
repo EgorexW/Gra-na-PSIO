@@ -1,6 +1,7 @@
 package istoty;
 
 import java.awt.*;
+import java.awt.Rectangle;
 
 import core.Settings;
 import obiekty.bronie.StrategiaAtaku;
@@ -49,10 +50,6 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
         truch[0] = AI.listakrokow.get(nrkroku).get(1) * predkosc;
         truch[1] = AI.listakrokow.get(nrkroku).get(2) * predkosc;
 
-
-
-
-
         licznikdokoncakroku ++;
         licznikdokoncadrogi ++;
         if(licznikdokoncakroku == AI.listakrokow.get(nrkroku).get(0)){
@@ -70,6 +67,7 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     public  void update(double ruch[]) {
         this.y += ruch[1];
         this.x += ruch[0];
+        this.hitbox.setLocation((int) this.x, (int) this.y);
     }//Przeciwnik stoi w miejscu — narazie nie trzeba mu zmieniać współrzędnych
     
     // Update dla logiki strzelania - jeśli jest pocisk do wystrzelenia do go dodaje do kolejki
@@ -108,5 +106,8 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     }
     public double getgpredkosc(){
         return this.predkosc;
+    }
+    public Rectangle getHitbox(){
+        return this.hitbox;
     }
 } 
