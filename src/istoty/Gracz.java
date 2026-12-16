@@ -27,7 +27,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
         g.setColor(Color.BLACK);
         g.drawString("" + this.HP, (int) (this.x + this.getsrodekX()) / 2, (int) this.getsrodekY());
     }
-
+    //metoda zwracająca ruch jaki gracz chce wykonać
     @Override
     public  double[] truch(){
         double[] truch = {0,0};
@@ -45,6 +45,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
         }
         return truch;
     }
+    //metoda wykonująca ruch po korekcie przez klasę mapa
     @Override
     public void update( double []ruch){//sprawdzanie wciśnięcia klawisza i czy gracz nie wychodzi poza mapę
         this.y += ruch[1];

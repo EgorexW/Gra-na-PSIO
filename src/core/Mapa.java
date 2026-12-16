@@ -85,7 +85,7 @@ public class Mapa extends JPanel {
             if (prx <= 0 && ruchprzeciwnika[0] < 0) {
                 ruchprzeciwnika[0] = 0;
             }
-            //pętla sprawdzająca czy przeciwnik nie wejdzie w swoiim ruchu w żadnego innego przeciwnika (z użyciem biblioteki rectangle co ułatwia sprawdzanie kolizji do jednej metody)
+            //pętla sprawdzająca czy przeciwnik nie wejdzie w swoim ruchu w żadnego innego przeciwnika (z użyciem biblioteki rectangle co ułatwia sprawdzanie kolizji do jednej metody)
             for (int j = 0; j < przeciwnicy.size(); j++) {
                 if (i != j) {
                     przeciwnicy.get(i).getHitbox().setLocation((int) (prx + ruchprzeciwnika[0]), (int) pry);
@@ -100,6 +100,7 @@ public class Mapa extends JPanel {
                     przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) pry);
                 }
             }
+            //sprawdzanie czy przeciwnik nie wejdzie w swoim ruchu w gracza (może warto to wywalić do osobnej metody, bo często się to powtarza)
             przeciwnicy.get(i).getHitbox().setLocation((int) (prx + ruchprzeciwnika[0]), (int) pry);
             if (przeciwnicy.get(i).getHitbox().intersects(gracz.getHitbox())) {
                 ruchprzeciwnika[0] = 0;
@@ -112,8 +113,8 @@ public class Mapa extends JPanel {
             przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) pry);
             przeciwnicy.get(i).update(ruchprzeciwnika);
         }
-
-
+        //korekty ruchu gracza
+        //sprawdzanie czy gracz nie zamierza wyjść poza mapę
         double ruchgracza[] = gracz.truch();
         if (gracz.getgy() <= 0 && ruchgracza[1] < 0) {
             ruchgracza[1] = 0;
@@ -127,6 +128,7 @@ public class Mapa extends JPanel {
         if (gracz.getgx() <= 0 && ruchgracza[0] < 0) {
             ruchgracza[0] = 0;
         }
+        //pętla sprawdzający czy gracz nie wejdzie w swoim ruchu w żadnego przeciwnika
         for (int j = 0; j < przeciwnicy.size(); j++) {
             gracz.getHitbox().setLocation((int) (gracz.getgx() + ruchgracza[0]), (int) gracz.getgy());
             if (gracz.getHitbox().intersects(przeciwnicy.get(j).getHitbox())) {

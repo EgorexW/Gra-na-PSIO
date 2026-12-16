@@ -56,7 +56,7 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
             nrkroku++;
             licznikdokoncakroku = 0;
         }
-        if(licznikdokoncadrogi == 300){
+        if(licznikdokoncadrogi == AI.getDlugoscwykonywaniadrogi()){
             AI.generujtrase();
             licznikdokoncadrogi = 0;
             nrkroku = 0;
