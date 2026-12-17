@@ -65,4 +65,5 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
     public Pocisk pobierzPociskDoWystrzelenia() {
         return this.pociskiDoWystrzelenia.poll();
     }
+    public int GetHP(){return HP;}
 }
