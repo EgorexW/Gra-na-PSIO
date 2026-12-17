@@ -79,7 +79,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     }
 
     @Override
-    public void mouseClicked(MouseEvent e) {
+    public void mousePressed(MouseEvent e) {
         if (e.getButton() == MouseEvent.BUTTON1) {// Button 1 - lewy przycisk myszy
             if (licznikKlatekDoStrzalu < strategiaAtaku.getCzasOdnowienia()) {
                 return;
@@ -105,7 +105,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     public void mouseExited(MouseEvent e) { }
 
     @Override
-    public void mousePressed(MouseEvent e) { }
+    public void mouseClicked(MouseEvent e) { }
 
     @Override
     public void mouseReleased(MouseEvent e) { }
