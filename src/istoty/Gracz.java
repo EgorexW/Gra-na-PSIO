@@ -16,7 +16,6 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     public boolean CzyZyje;
     public Gracz(int x, int y, int szerokosc, int dlugosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku){
         super(x, y, szerokosc, dlugosc, predkosc, HP, strategiaAtaku);
-        this.strategiaAtaku = strategiaAtaku;
         this.CzyZyje = true;
     }
 
@@ -24,15 +23,11 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     public void rysuj(Graphics g){
         g.setColor(Color.CYAN);
         g.fillRect((int) this.x, (int) this.y, this.szerokosc, this.dlugosc);
-        // tymczasowe wyswietlanie HP przeciwnika dla zobrazowania
-        g.setColor(Color.BLACK);
-        g.drawString("" + this.HP, (int) (this.x + this.getsrodekX()) / 2, (int) this.getsrodekY());
-    }
-    public void ukryj(Graphics g){
-        g.setColor(Color.LIGHT_GRAY);
-        g.fillRect((int) this.x, (int) this.y, this.szerokosc, this.dlugosc);
 
+        g.setColor(Color.BLACK);
+        //drawString("" + this.HP, (int) (this.x + this.getsrodekX()) / 2, (int) this.getsrodekY());
     }
+
     //metoda zwracająca ruch jaki gracz chce wykonać
     @Override
     public  int[] truch(){

@@ -100,7 +100,6 @@ public class Mapa extends JPanel {
 
             gracz.update(ruchgracza);
 
-
             Pocisk p = gracz.pobierzPociskDoWystrzelenia();
             if (p != null) { // jakiś pocisk został wystrzelony
                 pociski.add(p);

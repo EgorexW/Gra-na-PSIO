@@ -1,7 +1,6 @@
 import javax.swing.*;
 
 import core.Mapa;
-import core.UIGracza;
 
 public class Main{
     public void main(){
