@@ -4,8 +4,8 @@ import istoty.Istota;
 
 public class Pistolet extends Bron implements StrategiaAtaku {
     public Pistolet() {
-        // Przy takich ustawieniach pistolet będzie strzelał co 15 klatek, czyli ok. 1/4 sekundy
-        super(15, 5);
+        // Przy takich ustawieniach pistolet będzie strzelał co 10 klatek, czyli ok. 1/6 sekundy
+        super(10, 5);
     }
 
     @Override

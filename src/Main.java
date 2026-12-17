@@ -1,13 +1,16 @@
 import javax.swing.JFrame;
 
 import core.Mapa;
+import core.Poziomy;
+
+import java.io.IOException;
 
 public class Main{
-    public void main(){
+    public void main() throws IOException, ClassNotFoundException {
         JFrame window = new JFrame("Mateusz");//Tworzenie okna gry
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//Konieczna linia, żeby po zamknięciu okna program na pewno się skończył
-        
-        Mapa mapa = new Mapa();
+        Poziomy poziomy = new Poziomy();//Dodanie poziomow gry
+        Mapa mapa = new Mapa(poziomy.SerializacjaPoziomów());//odpalenie mapy z danymi poziomami
         window.add(mapa);//Wstawianie panelu do okna
         window.pack();//Dopasowanie wymiarów
         window.setLocationRelativeTo(null);//Wyśrodkowanie okna na środku ekranu

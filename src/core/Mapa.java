@@ -2,13 +2,15 @@ package core;
 
 import java.awt.*;
 import javax.swing.*;
-import java.awt.Rectangle;
 
 import istoty.Gracz;
 import istoty.Przeciwnik;
 import obiekty.bronie.Pistolet;
 import obiekty.bronie.Pocisk;
-
+import java.util.List;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.util.ArrayList;
 
 public class Mapa extends JPanel {
@@ -16,25 +18,29 @@ public class Mapa extends JPanel {
     private ArrayList<Pocisk> pociski = new ArrayList<>();
     private ArrayList<Przeciwnik> przeciwnicy = new ArrayList<>();
 
-    public Mapa() {
+    public Mapa(byte[] POZIOMY) throws IOException, ClassNotFoundException {
         //rozmiar i kolor tła mapy:
         this.setPreferredSize(new Dimension(Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC));
         this.setBackground(Color.LIGHT_GRAY);
 
-        gracz = new Gracz(200, 200, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, new Pistolet());
-
-        //Na potrzeby pierwszych implementacji -> przeciwnik stojący w miejscu: (moc=10, broń=Pistolet)
-        for(int i = 0; i < 10; i++){
-        przeciwnicy.add(new Przeciwnik(
-                400+i*50,
-                200,
-                Settings.Gracz.ROZMIAR,
-                Settings.Gracz.ROZMIAR,
-                10,
-                new Pistolet(),//Wypróbujcie oba warianty - Pistolet i Snajperkę. W przyszłości dla bossa będzie można użyć tej strategii, żeby np. dynamicznie przełączać się między atakami
-                10
-        ));
+        //ten caly blok na razie wczytuje do przeciwnikow tylko przeciwnikow
+        //ze zdefiniowanego pierwszego poziomu zeby zoabczyc czy to wgl dziala
+        try (ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(POZIOMY))) {
+            List<DanePoziomu> poziomyGry = (List<DanePoziomu>) ois.readObject();
+            if (poziomyGry != null && !poziomyGry.isEmpty()) {
+                Przeciwnik[] przeciwnicyPoziomu = poziomyGry.get(0).getPrzeciwnicy();
+                if (przeciwnicyPoziomu != null) {
+                    for (Przeciwnik przeciwnik : przeciwnicyPoziomu) {
+                        this.przeciwnicy.add(przeciwnik);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Błąd deserializacji poziomu: " + e.getMessage());
+            e.printStackTrace();
         }
+
+        gracz = new Gracz(200, 200, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, new Pistolet());
 
         //mapa (i gracz!) odbiera zdarzenia z klawiatury i myszy
         this.setFocusable(true);
@@ -69,7 +75,7 @@ public class Mapa extends JPanel {
 
         //pętla korekt ruchu przeciwnika
         for (int i = 0; i < przeciwnicy.size(); i++) {
-            double ruchprzeciwnika[] = przeciwnicy.get(i).truch();
+            double ruchprzeciwnika[] = przeciwnicy.get(i).JakiRuch();
             double pry = przeciwnicy.get(i).getpy();
             double prx = przeciwnicy.get(i).getpx();
             //sprawdzanie czy przeciwnik nie zamierza wyjść poza mapę
@@ -115,7 +121,7 @@ public class Mapa extends JPanel {
         }
         //korekty ruchu gracza
         //sprawdzanie czy gracz nie zamierza wyjść poza mapę
-        double ruchgracza[] = gracz.truch();
+        double ruchgracza[] = gracz.JakiRuch();
         if (gracz.getgy() <= 0 && ruchgracza[1] < 0) {
             ruchgracza[1] = 0;
         }

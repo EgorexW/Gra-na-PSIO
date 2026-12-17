@@ -44,8 +44,13 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
         return moc;
     }
 
+    //potrzebne do sortowania poziomów
+    public int getHP(){
+        return HP;
+    }
+
     @Override
-    public double[] truch(){
+    public double[] JakiRuch(){
         double[] truch = {0,0};
         truch[0] = AI.listakrokow.get(nrkroku).get(1) * predkosc;
         truch[1] = AI.listakrokow.get(nrkroku).get(2) * predkosc;
@@ -70,7 +75,7 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
         this.hitbox.setLocation((int) this.x, (int) this.y);
     }//Przeciwnik stoi w miejscu — narazie nie trzeba mu zmieniać współrzędnych
     
-    // Update dla logiki strzelania - jeśli jest pocisk do wystrzelenia do go dodaje do kolejki
+    // Update dla logiki strzelania — jeśli jest pocisk do wystrzelenia to go dodaje do kolejki
     public void update(Istota cel) {
         if (strategiaAtaku == null || cel == null) {
             return;
@@ -104,7 +109,7 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     public double getpy(){
         return this.y;
     }
-    public double getgpredkosc(){
+    public double getpredkosc(){
         return this.predkosc;
     }
     public Rectangle getHitbox(){

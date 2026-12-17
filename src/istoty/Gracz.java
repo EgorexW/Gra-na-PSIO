@@ -7,7 +7,6 @@ import java.awt.event.KeyListener;
 import java.awt.event.MouseListener;
 import java.awt.Rectangle;
 
-import core.Settings;
 import obiekty.bronie.Pocisk;
 import obiekty.bronie.StrategiaAtaku;
 
@@ -29,21 +28,21 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     }
     //metoda zwracająca ruch jaki gracz chce wykonać
     @Override
-    public  double[] truch(){
-        double[] truch = {0,0};
+    public  double[] JakiRuch(){
+        double[] jakiruch = {0,0};
         if(wGore){
-            truch[1] -= this.predkosc;
+            jakiruch[1] -= this.predkosc;
         }
         if(wDol){
-            truch[1] += this.predkosc;
+            jakiruch[1] += this.predkosc;
         }
         if(wPrawo){
-            truch[0] += this.predkosc;
+            jakiruch[0] += this.predkosc;
         }
         if(wLewo ){
-            truch[0] -= this.predkosc;
+            jakiruch[0] -= this.predkosc;
         }
-        return truch;
+        return jakiruch;
     }
     //metoda wykonująca ruch po korekcie przez klasę mapa
     @Override
