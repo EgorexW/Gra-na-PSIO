@@ -14,8 +14,8 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     private int licznikdokoncadrogi;
     private int nrkroku;
     public Przeciwnik(
-            double x,
-            double y,
+            int x,
+            int y,
             int szerokosc,
             int dlugosc,
             int HP,
@@ -45,8 +45,8 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     }
 
     @Override
-    public double[] truch(){
-        double[] truch = {0,0};
+    public int[] truch(){
+        int[] truch = {0,0};
         truch[0] = AI.listakrokow.get(nrkroku).get(1) * predkosc;
         truch[1] = AI.listakrokow.get(nrkroku).get(2) * predkosc;
 
@@ -64,7 +64,7 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
         return truch;
     }
     @Override
-    public  void update(double ruch[]) {
+    public  void update(int ruch[]) {
         this.y += ruch[1];
         this.x += ruch[0];
         this.hitbox.setLocation((int) this.x, (int) this.y);
@@ -98,13 +98,13 @@ public class Przeciwnik extends Istota implements Comparable<Przeciwnik> {
     public int compareTo(Przeciwnik p) {
         return this.moc - p.moc;
     }
-    public double getpx(){
+    public int getpx(){
         return this.x;
     }
-    public double getpy(){
+    public int getpy(){
         return this.y;
     }
-    public double getgpredkosc(){
+    public int getgpredkosc(){
         return this.predkosc;
     }
     public Rectangle getHitbox(){

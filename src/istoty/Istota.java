@@ -11,18 +11,18 @@ import obiekty.bronie.Pocisk;
 import obiekty.bronie.StrategiaAtaku;
 
 public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
-    protected double x;
-    protected double y;
+    protected int x;
+    protected int y;
     protected int szerokosc;
     protected int dlugosc;
     protected int HP;
-    protected double predkosc;
+    protected int predkosc;
     protected StrategiaAtaku strategiaAtaku;
     protected Queue<Pocisk> pociskiDoWystrzelenia = new ArrayDeque<>(); 
     protected int licznikKlatekDoStrzalu;
     protected Rectangle hitbox;
 
-    public Istota(double x, double y, int szerokosc, int dlugosc, double predkosc, int HP, StrategiaAtaku strategiaAtaku){
+    public Istota(int x, int y, int szerokosc, int dlugosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku){
         this.x = x;
         this.y = y;
         this.szerokosc = szerokosc;
@@ -32,8 +32,8 @@ public abstract class Istota implements Serializable, ObiektZPozycjaNaMapie {
         this.strategiaAtaku = strategiaAtaku;
         this.hitbox = new Rectangle((int) this.x, (int) this.y, szerokosc, dlugosc );
     }
-    public abstract double[] truch();
-    public abstract void update(double ruch[]);
+    public abstract int[] truch();
+    public abstract void update(int ruch[]);
     // metody rysujące przyjmują tylko int, więc trzeba odpowiednio rzutować double na int w klasach dziedziczących
     public abstract void rysuj(Graphics g);
 

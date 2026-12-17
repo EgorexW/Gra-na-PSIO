@@ -14,7 +14,7 @@ import obiekty.bronie.StrategiaAtaku;
 public class Gracz extends Istota implements KeyListener, MouseListener {
     private boolean wGore, wDol, wLewo, wPrawo;
     public boolean CzyZyje;
-    public Gracz(double x, double y, int szerokosc, int dlugosc, double predkosc, int HP, StrategiaAtaku strategiaAtaku){
+    public Gracz(int x, int y, int szerokosc, int dlugosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku){
         super(x, y, szerokosc, dlugosc, predkosc, HP, strategiaAtaku);
         this.strategiaAtaku = strategiaAtaku;
         this.CzyZyje = true;
@@ -35,8 +35,8 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     }
     //metoda zwracająca ruch jaki gracz chce wykonać
     @Override
-    public  double[] truch(){
-        double[] truch = {0,0};
+    public  int[] truch(){
+        int[] truch = {0,0};
         if(wGore){
             truch[1] -= this.predkosc;
         }
@@ -53,7 +53,7 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
     }
     //metoda wykonująca ruch po korekcie przez klasę mapa
     @Override
-    public void update( double []ruch){//sprawdzanie wciśnięcia klawisza i czy gracz nie wychodzi poza mapę
+    public void update( int []ruch){//sprawdzanie wciśnięcia klawisza i czy gracz nie wychodzi poza mapę
         this.y += ruch[1];
         this.x += ruch[0];
         this.hitbox.setLocation((int) this.x, (int) this.y);
@@ -109,13 +109,13 @@ public class Gracz extends Istota implements KeyListener, MouseListener {
 
     @Override
     public void mouseReleased(MouseEvent e) { }
-    public double getgx(){
+    public int getgx(){
         return this.x;
     }
-    public double getgy(){
+    public int getgy(){
         return this.y;
     }
-    public double getgpredkosc(){
+    public int getgpredkosc(){
         return this.predkosc;
     }
     public Rectangle getHitbox(){
