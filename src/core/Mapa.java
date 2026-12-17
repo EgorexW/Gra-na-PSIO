@@ -17,12 +17,18 @@ public class Mapa extends JPanel {
     private ArrayList<Pocisk> pociski = new ArrayList<>();
     private ArrayList<Przeciwnik> przeciwnicy = new ArrayList<>();
     private Timer timer;
+    private UIGracza UI;
     public Mapa() {
         //rozmiar i kolor tła mapy:
         this.setPreferredSize(new Dimension(Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC));
         this.setBackground(Color.LIGHT_GRAY);
+        this.setLayout(new BorderLayout()); // potrzebne by UI domyślnie nie lądowało w swoim minimalnym rozmiarze na górnym srodku ekranu
 
         gracz = new Gracz(200, 200, Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR, Settings.Gracz.PREDKOSC, Settings.Gracz.MAX_HP, new Pistolet());
+
+        UI = new UIGracza(gracz.GetHP());
+        this.add(UI, BorderLayout.CENTER); // dzięki takiemu zadeklarowaniu UI dostosowuje się domyślnie do rozmiaru okna/mapy
+
 
         //Na potrzeby pierwszych implementacji -> przeciwnik stojący w miejscu: (moc=10, broń=Pistolet)
         for(int i = 0; i < 2; i++){
@@ -179,6 +185,8 @@ public class Mapa extends JPanel {
             if (gracz.GetHP() <= 0) {
                 gracz.CzyZyje = false;
             }
+            UI.aktualizuj(gracz.GetHP());
+
         }
         else if(!gracz.CzyZyje){
 
