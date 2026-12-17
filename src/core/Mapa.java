@@ -19,11 +19,12 @@ public class Mapa extends JPanel {
     protected Gracz gracz;//mozna się zastanowic czy po tej mapie faktycznie jest sens dziedziczyc i czy nie zmienic jej pol na private. Faktycznie sensowniej jest mieć zawieranie.
     private ArrayList<Pocisk> pociski = new ArrayList<>();
     private ArrayList<Przeciwnik> przeciwnicy = new ArrayList<>();
-
-    public Mapa(byte[] POZIOMY) throws IOException, ClassNotFoundException {
     private Timer timer;
     private UIGracza UI;
-    public Mapa() {
+
+    public Mapa(byte[] POZIOMY) throws IOException, ClassNotFoundException {
+
+
         //rozmiar i kolor tła mapy:
         this.setPreferredSize(new Dimension(Settings.Mapa.SZEROKOSC, Settings.Mapa.WYSOKOSC));
         this.setBackground(Color.LIGHT_GRAY);
@@ -96,83 +97,9 @@ public class Mapa extends JPanel {
 
     public void update() {
 
-        //pętla korekt ruchu przeciwnika
-        for (int i = 0; i < przeciwnicy.size(); i++) {
-            double ruchprzeciwnika[] = przeciwnicy.get(i).JakiRuch();
-            double pry = przeciwnicy.get(i).getpy();
-            double prx = przeciwnicy.get(i).getpx();
-            //sprawdzanie czy przeciwnik nie zamierza wyjść poza mapę
-            if (pry <= 0 && ruchprzeciwnika[1] < 0) {
-                ruchprzeciwnika[1] = 0;
-            }
-            if (pry >= Settings.Mapa.WYSOKOSC - Settings.Gracz.ROZMIAR && ruchprzeciwnika[1] > 0) {
-                ruchprzeciwnika[1] = 0;
-            }
-            if (prx >= Settings.Mapa.SZEROKOSC - Settings.Gracz.ROZMIAR && ruchprzeciwnika[0] > 0) {
-                ruchprzeciwnika[0] = 0;
-            }
-            if (prx <= 0 && ruchprzeciwnika[0] < 0) {
-                ruchprzeciwnika[0] = 0;
-            }
-            //pętla sprawdzająca czy przeciwnik nie wejdzie w swoim ruchu w żadnego innego przeciwnika (z użyciem biblioteki rectangle co ułatwia sprawdzanie kolizji do jednej metody)
-            for (int j = 0; j < przeciwnicy.size(); j++) {
-                if (i != j) {
-                    przeciwnicy.get(i).getHitbox().setLocation((int) (prx + ruchprzeciwnika[0]), (int) pry);
-                    if (przeciwnicy.get(i).getHitbox().intersects(przeciwnicy.get(j).getHitbox())) {
-                        ruchprzeciwnika[0] = 0;
-                    }
-                    przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) pry);
-                    przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) (pry + ruchprzeciwnika[1]));
-                    if (przeciwnicy.get(i).getHitbox().intersects(przeciwnicy.get(j).getHitbox())) {
-                        ruchprzeciwnika[1] = 0;
-                    }
-                    przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) pry);
-                }
-            }
-            //sprawdzanie czy przeciwnik nie wejdzie w swoim ruchu w gracza (może warto to wywalić do osobnej metody, bo często się to powtarza)
-            przeciwnicy.get(i).getHitbox().setLocation((int) (prx + ruchprzeciwnika[0]), (int) pry);
-            if (przeciwnicy.get(i).getHitbox().intersects(gracz.getHitbox())) {
-                ruchprzeciwnika[0] = 0;
-            }
-            przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) pry);
-            przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) (pry + ruchprzeciwnika[1]));
-            if (przeciwnicy.get(i).getHitbox().intersects(gracz.getHitbox())) {
-                ruchprzeciwnika[1] = 0;
-            }
-            przeciwnicy.get(i).getHitbox().setLocation((int) prx, (int) pry);
-            przeciwnicy.get(i).update(ruchprzeciwnika);
-        }
-        //korekty ruchu gracza
-        //sprawdzanie czy gracz nie zamierza wyjść poza mapę
-        double ruchgracza[] = gracz.JakiRuch();
-        if (gracz.getgy() <= 0 && ruchgracza[1] < 0) {
-            ruchgracza[1] = 0;
-        }
-        if (gracz.getgy() >= Settings.Mapa.WYSOKOSC - Settings.Gracz.ROZMIAR && ruchgracza[1] > 0) {
-            ruchgracza[1] = 0;
-        }
-        if (gracz.getgx() >= Settings.Mapa.SZEROKOSC - Settings.Gracz.ROZMIAR && ruchgracza[0] > 0) {
-            ruchgracza[0] = 0;
-        }
-        if (gracz.getgx() <= 0 && ruchgracza[0] < 0) {
-            ruchgracza[0] = 0;
-        }
-        //pętla sprawdzający czy gracz nie wejdzie w swoim ruchu w żadnego przeciwnika
-        for (int j = 0; j < przeciwnicy.size(); j++) {
-            gracz.getHitbox().setLocation((int) (gracz.getgx() + ruchgracza[0]), (int) gracz.getgy());
-            if (gracz.getHitbox().intersects(przeciwnicy.get(j).getHitbox())) {
-                ruchgracza[0] = 0;
-            }
-            gracz.getHitbox().setLocation((int) gracz.getgx() , (int) gracz.getgy());
-            gracz.getHitbox().setLocation((int) gracz.getgx() , (int) (gracz.getgy()+ ruchgracza[1]));
-            if (gracz.getHitbox().intersects(przeciwnicy.get(j).getHitbox())) {
-                ruchgracza[1] = 0;
-            }
-            gracz.getHitbox().setLocation((int) gracz.getgx() , (int) gracz.getgy());
-        }
         if(gracz.CzyZyje && przeciwnicy.size() > 0) {//pętla korekt ruchu przeciwnika
             for (int i = 0; i < przeciwnicy.size(); i++) {
-                double ruchprzeciwnika[] = przeciwnicy.get(i).truch();
+                double ruchprzeciwnika[] = przeciwnicy.get(i).JakiRuch();
                 double pry = przeciwnicy.get(i).getpy();
                 double prx = przeciwnicy.get(i).getpx();
                 //sprawdzanie czy przeciwnik nie zamierza wyjść poza mapę
@@ -218,7 +145,7 @@ public class Mapa extends JPanel {
             }
             //korekty ruchu gracza
             //sprawdzanie czy gracz nie zamierza wyjść poza mapę
-            double ruchgracza[] = gracz.truch();
+            double ruchgracza[] = gracz.JakiRuch();
             if (gracz.getgy() <= 0 && ruchgracza[1] < 0) {
                 ruchgracza[1] = 0;
             }

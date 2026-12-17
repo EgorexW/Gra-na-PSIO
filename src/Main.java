@@ -14,7 +14,7 @@ public class Main{
         Mapa mapa = new Mapa(poziomy.SerializacjaPoziomów());//odpalenie mapy z danymi poziomami
         window.add(mapa);//Wstawianie panelu do okna
 
-        Mapa mapa = new Mapa();
+
 
         window.add(mapa);//Wstawianie panelu do
         window.pack();//Dopasowanie wymiarów
