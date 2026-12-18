@@ -58,7 +58,7 @@ public class Mapa extends JPanel {
     }
 
     public void update() {
-        if(gracz.CzyZyje && przeciwnicy.size() > 0) {//pętla korekt ruchu przeciwnika
+        if(gracz.isAlive() && przeciwnicy.size() > 0) {//pętla korekt ruchu przeciwnika
             silnikfizyczny.update(gracz, przeciwnicy);
             Pocisk p = gracz.pobierzPociskDoWystrzelenia();
             if (p != null) { // jakiś pocisk został wystrzelony
@@ -77,13 +77,10 @@ public class Mapa extends JPanel {
 
 
             silnikfizyczny.updatePociski(pociski, gracz, przeciwnicy);
-            if (gracz.GetHP() <= 0) {
-                gracz.CzyZyje = false;
-            }
             UI.aktualizuj(gracz.GetHP());
 
         }
-        else if(!gracz.CzyZyje){
+        else if(!gracz.isAlive()){
 
             timer.stop();
             JOptionPane.showMessageDialog(null , "Game Over, you died");

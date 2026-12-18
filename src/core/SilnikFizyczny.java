@@ -11,6 +11,22 @@ public class SilnikFizyczny {
 
     public void update(Gracz gracz, ArrayList<Przeciwnik> przeciwnicy) {
 
+        iterateEnemies(gracz, przeciwnicy);
+        //korekty ruchu gracza
+        //sprawdzanie czy gracz nie zamierza wyjść poza mapę
+        int ruchgracza[] = KolizjezMapa(gracz.truch(), gracz.getgx(), gracz.getgy(), Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR);
+
+        //pętla sprawdzający czy gracz nie wejdzie w swoim ruchu w żadnego przeciwnika
+
+        for (int j = 0; j < przeciwnicy.size(); j++) {
+            ruchgracza = KolizjeObiektow(gracz.getHitbox(), przeciwnicy.get(j).getHitbox(), gracz.getgx(), gracz.getgy(), ruchgracza);
+        }
+
+        gracz.update(ruchgracza);
+
+    }
+
+    private void iterateEnemies(Gracz gracz, ArrayList<Przeciwnik> przeciwnicy) {
         for (int i = 0; i < przeciwnicy.size(); i++) {
             int ruchprzeciwnika[] = KolizjezMapa(przeciwnicy.get(i).truch(), przeciwnicy.get(i).getpx(), przeciwnicy.get(i).getpy(), Settings.Gunner.ROZMIAR, Settings.Gunner.ROZMIAR);
 
@@ -24,22 +40,6 @@ public class SilnikFizyczny {
             ruchprzeciwnika = KolizjeObiektow(przeciwnicy.get(i).getHitbox(), gracz.getHitbox(), przeciwnicy.get(i).getpx(), przeciwnicy.get(i).getpy(), ruchprzeciwnika);
             przeciwnicy.get(i).update(ruchprzeciwnika);
         }
-        //korekty ruchu gracza
-        //sprawdzanie czy gracz nie zamierza wyjść poza mapę
-        int ruchgracza[] = KolizjezMapa(gracz.truch(), gracz.getgx(), gracz.getgy(), Settings.Gracz.ROZMIAR, Settings.Gracz.ROZMIAR);
-
-        //pętla sprawdzający czy gracz nie wejdzie w swoim ruchu w żadnego przeciwnika
-
-        for (int j = 0; j < przeciwnicy.size(); j++) {
-            ruchgracza = KolizjeObiektow(gracz.getHitbox(), przeciwnicy.get(j).getHitbox(), gracz.getgx(), gracz.getgy(), ruchgracza);
-        }
-
-        gracz.update(ruchgracza);
-
-        if (gracz.GetHP() <= 0) {
-            gracz.CzyZyje = false;
-        }
-
     }
 
 

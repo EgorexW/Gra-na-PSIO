@@ -13,10 +13,12 @@ import obiekty.bronie.StrategiaAtaku;
 
 public class Gracz extends Istota implements KeyListener, MouseListener {
     private boolean wGore, wDol, wLewo, wPrawo;
-    public boolean CzyZyje;
     public Gracz(int x, int y, int szerokosc, int dlugosc, int predkosc, int HP, StrategiaAtaku strategiaAtaku){
         super(x, y, szerokosc, dlugosc, predkosc, HP, strategiaAtaku);
-        this.CzyZyje = true;
+    }
+
+    public boolean isAlive(){
+        return GetHP() > 0;
     }
 
     @Override
